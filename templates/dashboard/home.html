@@ -1,0 +1,805 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}CampusConnect | Lost & Found{% endblock %}
+
+{% block content %}
+
+<style>
+/* =========================================
+   CAMPUSCONNECT - CINEMATIC HOMEPAGE
+========================================= */
+
+.cc-home {
+    --cc-bg: #050914;
+    --cc-surface: #0c1628;
+    --cc-text: #f4f7fc;
+    --cc-muted: #a1aec2;
+    --cc-accent: #35d6d0;
+    --cc-border: rgba(255,255,255,0.10);
+
+    background: var(--cc-bg);
+    color: var(--cc-text);
+    overflow: hidden;
+    font-family: inherit;
+}
+
+.cc-home * {
+    box-sizing: border-box;
+}
+
+.cc-home a {
+    text-decoration: none;
+}
+
+/* HERO */
+
+.cc-hero {
+    min-height: 88vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 100px 8%;
+    isolation: isolate;
+    overflow: hidden;
+    background: #07101e;
+}
+
+.cc-hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -3;
+}
+
+.cc-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background:
+        linear-gradient(90deg, rgba(3,8,18,.96) 0%,
+        rgba(3,8,18,.78) 48%,
+        rgba(3,8,18,.25) 100%),
+        linear-gradient(0deg, #050914 0%, transparent 40%);
+}
+
+.cc-hero-content {
+    width: 100%;
+    max-width: 850px;
+    position: relative;
+    z-index: 2;
+}
+
+.cc-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--cc-accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.cc-eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 2px;
+    background: var(--cc-accent);
+}
+
+.cc-hero h1 {
+    font-size: clamp(45px, 7vw, 88px);
+    line-height: 1.04;
+    letter-spacing: -3px;
+    font-weight: 800;
+    margin: 0 0 25px;
+    max-width: 850px;
+}
+
+.cc-hero h1 span {
+    color: var(--cc-accent);
+}
+
+.cc-hero-description {
+    color: #c2ccda;
+    font-size: 17px;
+    line-height: 1.9;
+    max-width: 570px;
+    margin-bottom: 35px;
+}
+
+.cc-actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.cc-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 27px;
+    border-radius: 5px;
+    font-weight: 700;
+    transition: .3s ease;
+}
+
+.cc-button-primary {
+    color: #031316;
+    background: var(--cc-accent);
+}
+
+.cc-button-primary:hover {
+    background: #75eeea;
+    color: #031316;
+    transform: translateY(-3px);
+}
+
+.cc-button-secondary {
+    color: white;
+    border: 1px solid rgba(255,255,255,.45);
+    background: rgba(255,255,255,.06);
+}
+
+.cc-button-secondary:hover {
+    color: white;
+    border-color: var(--cc-accent);
+    background: rgba(53,214,208,.12);
+}
+
+.cc-hero-bottom {
+    position: absolute;
+    bottom: 35px;
+    left: 8%;
+    right: 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #aebbd0;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* GENERAL SECTIONS */
+
+.cc-section {
+    padding: 105px 8%;
+}
+
+.cc-section-inner {
+    max-width: 1250px;
+    margin: auto;
+}
+
+.cc-section-label {
+    color: var(--cc-accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 17px;
+}
+
+.cc-section-title {
+    font-size: clamp(32px, 4vw, 53px);
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+    font-weight: 800;
+    margin: 0 0 20px;
+}
+
+.cc-section-description {
+    color: var(--cc-muted);
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+/* INTRO */
+
+.cc-intro {
+    background:
+        radial-gradient(ellipse at 80% 20%,
+        rgba(24,110,130,.13), transparent 45%),
+        var(--cc-bg);
+}
+
+.cc-intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 75px;
+    align-items: center;
+}
+
+.cc-intro-visual {
+    min-height: 390px;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(145deg, rgba(53,214,208,.18),
+        rgba(9,22,42,.25)),
+        linear-gradient(45deg, #101d34, #07101d);
+    border: 1px solid var(--cc-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cc-visual-circle {
+    width: 230px;
+    height: 230px;
+    border: 1px solid rgba(53,214,208,.35);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.cc-visual-circle::before,
+.cc-visual-circle::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(53,214,208,.15);
+    border-radius: 50%;
+}
+
+.cc-visual-circle::before {
+    inset: 20px;
+}
+
+.cc-visual-circle::after {
+    inset: -30px;
+}
+
+.cc-visual-icon {
+    font-size: 85px;
+    color: var(--cc-accent);
+}
+
+.cc-visual-caption {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+    color: #b7c6d8;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.cc-intro-copy .cc-section-description {
+    margin-bottom: 25px;
+}
+
+/* PLATFORM */
+
+.cc-platform {
+    background: #080f1d;
+}
+
+.cc-platform-heading {
+    max-width: 700px;
+    margin-bottom: 55px;
+}
+
+.cc-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.cc-card {
+    min-height: 280px;
+    padding: 35px 30px;
+    border: 1px solid var(--cc-border);
+    border-radius: 9px;
+    background: linear-gradient(145deg, #101d32, #091222);
+    transition: .35s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.cc-card::after {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    right: -65px;
+    bottom: -65px;
+    border-radius: 50%;
+    background: rgba(53,214,208,.10);
+    transition: .35s ease;
+}
+
+.cc-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(53,214,208,.55);
+}
+
+.cc-card:hover::after {
+    transform: scale(1.6);
+}
+
+.cc-card-icon {
+    font-size: 35px;
+    color: var(--cc-accent);
+    margin-bottom: 30px;
+}
+
+.cc-card h3 {
+    font-size: 22px;
+    font-weight: 750;
+    margin-bottom: 14px;
+}
+
+.cc-card p {
+    color: var(--cc-muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* HOW IT WORKS */
+
+.cc-process {
+    background: var(--cc-bg);
+}
+
+.cc-process-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 60px;
+}
+
+.cc-process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.cc-process-step {
+    padding: 30px;
+    border-top: 1px solid rgba(53,214,208,.45);
+    background: linear-gradient(180deg, #0d192b, transparent);
+}
+
+.cc-step-number {
+    color: var(--cc-accent);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.cc-process-step h3 {
+    font-size: 21px;
+    margin-bottom: 14px;
+}
+
+.cc-process-step p {
+    color: var(--cc-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* CTA */
+
+.cc-cta {
+    padding: 100px 8%;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at center,
+        rgba(24,125,137,.20), transparent 65%),
+        #091323;
+    border-top: 1px solid var(--cc-border);
+}
+
+.cc-cta-content {
+    max-width: 760px;
+    margin: auto;
+}
+
+.cc-cta h2 {
+    font-size: clamp(35px, 5vw, 60px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.cc-cta p {
+    color: var(--cc-muted);
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .cc-intro-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .cc-card-grid,
+    .cc-process-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .cc-hero {
+        min-height: 78vh;
+    }
+}
+
+@media (max-width: 600px) {
+    .cc-hero {
+        min-height: 80vh;
+        padding: 100px 7%;
+    }
+
+    .cc-hero h1 {
+        letter-spacing: -1.5px;
+    }
+
+    .cc-hero-description {
+        font-size: 15px;
+    }
+
+    .cc-hero-bottom {
+        left: 7%;
+        right: 7%;
+        font-size: 9px;
+    }
+
+    .cc-section {
+        padding: 75px 7%;
+    }
+
+    .cc-card-grid,
+    .cc-process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cc-intro-visual {
+        min-height: 290px;
+    }
+
+    .cc-cta {
+        padding: 75px 7%;
+    }
+
+    .cc-button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cc-home *,
+    .cc-home *::before,
+    .cc-home *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+</style>
+
+
+<div class="cc-home">
+
+    <!-- =====================================
+         HERO SECTION
+    ====================================== -->
+
+    <section class="cc-hero">
+
+        <video class="cc-hero-video"
+               autoplay
+               muted
+               loop
+               playsinline>
+            <source src="{% static 'videos/campus-hero.mp4' %}"
+                    type="video/mp4">
+        </video>
+
+        <div class="cc-hero-overlay"></div>
+
+        <div class="cc-hero-content">
+
+            <div class="cc-eyebrow">
+                Campus Lost & Found Platform
+            </div>
+
+            <h1>
+                Lost something?
+                <br>
+                <span>Find it again.</span>
+            </h1>
+
+            <p class="cc-hero-description">
+                A smarter campus community where lost belongings
+                find their way home. Report missing items, discover
+                found belongings, and help reconnect students
+                with what matters.
+            </p>
+
+            <div class="cc-actions">
+                <a href="/items/"
+                   class="cc-button cc-button-primary">
+                    Explore Items →
+                </a>
+
+                <a href="/accounts/register/"
+                   class="cc-button cc-button-secondary">
+                    Join CampusConnect
+                </a>
+            </div>
+
+        </div>
+
+        <div class="cc-hero-bottom">
+            <span>One Campus. One Community.</span>
+            <span>Connecting What Was Lost</span>
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         INTRO SECTION
+    ====================================== -->
+
+    <section class="cc-section cc-intro">
+
+        <div class="cc-section-inner cc-intro-grid">
+
+            <div class="cc-intro-visual">
+                <div class="cc-visual-circle">
+                    <div class="cc-visual-icon">⌕</div>
+                </div>
+
+                <div class="cc-visual-caption">
+                    Every Item Has A Way Home
+                </div>
+            </div>
+
+            <div class="cc-intro-copy">
+
+                <div class="cc-section-label">
+                    A Better Campus Experience
+                </div>
+
+                <h2 class="cc-section-title">
+                    Small connections.
+                    <br>
+                    Big differences.
+                </h2>
+
+                <p class="cc-section-description">
+                    Losing something on campus can be frustrating.
+                    CampusConnect provides one central place where
+                    students can report lost belongings, share
+                    found items, and help each other.
+                </p>
+
+                <p class="cc-section-description">
+                    Instead of searching everywhere, use one
+                    organized platform designed for your campus
+                    community.
+                </p>
+
+                <a href="/items/"
+                   class="cc-button cc-button-primary">
+                    Discover the Platform →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         PLATFORM FEATURES
+    ====================================== -->
+
+    <section class="cc-section cc-platform">
+
+        <div class="cc-section-inner">
+
+            <div class="cc-platform-heading">
+
+                <div class="cc-section-label">
+                    What You Can Do
+                </div>
+
+                <h2 class="cc-section-title">
+                    Everything starts
+                    with a connection.
+                </h2>
+
+                <p class="cc-section-description">
+                    Three simple ways to make your campus
+                    a more connected place.
+                </p>
+
+            </div>
+
+            <div class="cc-card-grid">
+
+                <div class="cc-card">
+
+                    <div class="cc-card-icon">⌕</div>
+
+                    <h3>Report Lost Items</h3>
+
+                    <p>
+                        Lost your belongings? Submit a report
+                        with relevant information to help
+                        others identify your missing item.
+                    </p>
+
+                </div>
+
+                <div class="cc-card">
+
+                    <div class="cc-card-icon">✧</div>
+
+                    <h3>Report Found Items</h3>
+
+                    <p>
+                        Found something on campus?
+                        Share its details so its rightful
+                        owner has a chance to find it.
+                    </p>
+
+                </div>
+
+                <div class="cc-card">
+
+                    <div class="cc-card-icon">↗</div>
+
+                    <h3>Reconnect With Owners</h3>
+
+                    <p>
+                        Browse reported belongings and
+                        help bring students and their
+                        missing possessions together.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         HOW IT WORKS
+    ====================================== -->
+
+    <section class="cc-section cc-process" id="how-it-works"></section>
+
+        <div class="cc-section-inner">
+
+            <div class="cc-process-heading">
+
+                <div class="cc-section-label">
+                    Simple Process
+                </div>
+
+                <h2 class="cc-section-title">
+                    Three steps.
+                    One connected campus.
+                </h2>
+
+                <p class="cc-section-description">
+                    Getting started is simple.
+                    Follow these steps to become part
+                    of the CampusConnect community.
+                </p>
+
+            </div>
+
+            <div class="cc-process-grid">
+
+                <div class="cc-process-step">
+
+                    <div class="cc-step-number">01 / JOIN</div>
+
+                    <h3>Create Your Account</h3>
+
+                    <p>
+                        Register on CampusConnect to access
+                        the campus lost and found platform.
+                    </p>
+
+                </div>
+
+                <div class="cc-process-step">
+
+                    <div class="cc-step-number">02 / REPORT</div>
+
+                    <h3>Share Item Details</h3>
+
+                    <p>
+                        Submit a lost or found report with
+                        the relevant information about the item.
+                    </p>
+
+                </div>
+
+                <div class="cc-process-step">
+
+                    <div class="cc-step-number">03 / RECONNECT</div>
+
+                    <h3>Find What Matters</h3>
+
+                    <p>
+                        Browse reports and help reconnect
+                        belongings with their rightful owners.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         FINAL CALL TO ACTION
+    ====================================== -->
+
+    <section class="cc-cta">
+
+        <div class="cc-cta-content">
+
+            <div class="cc-section-label">
+                Be Part Of The Community
+            </div>
+
+            <h2>
+                Let's make lost
+                things found.
+            </h2>
+
+            <p>
+                Join your campus community and help make
+                finding lost belongings easier for everyone.
+            </p>
+
+            <div class="cc-actions"
+                 style="justify-content:center;">
+
+                <a href="/accounts/register/"
+                   class="cc-button cc-button-primary">
+                    Get Started →
+                </a>
+
+                <a href="/accounts/login/"
+                   class="cc-button cc-button-secondary">
+                    Sign In
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

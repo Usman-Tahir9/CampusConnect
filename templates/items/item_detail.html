@@ -1,0 +1,588 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ item.name }} | CampusConnect{% endblock %}
+
+{% block extra_css %}
+<style>
+.detail-page {
+    min-height: 85vh;
+    padding: 65px 20px 90px;
+    background: #050914;
+    color: #f4f7fc;
+}
+
+.detail-container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.back-link {
+    display: inline-block;
+    color: #35d6ce;
+    text-decoration: none;
+    margin-bottom: 30px;
+}
+
+.detail-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: rgba(15,28,48,.88);
+    border: 1px solid rgba(91,211,220,.17);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.detail-image {
+    min-height: 450px;
+    background: #091426;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.detail-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 450px;
+    object-fit: cover;
+}
+
+.no-image {
+    color: #8294aa;
+}
+
+.detail-content {
+    padding: 42px;
+}
+
+.detail-badges {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.detail-badge {
+    padding: 7px 13px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.lost {
+    background: rgba(255,104,104,.14);
+    color: #ff9999;
+}
+
+.found {
+    background: rgba(53,214,206,.14);
+    color: #35d6ce;
+}
+
+.category {
+    background: rgba(255,255,255,.08);
+    color: #c0ccda;
+}
+
+.active-status {
+    background: rgba(53,214,206,.14);
+    color: #35d6ce;
+}
+
+.resolved-status {
+    background: rgba(100,200,130,.14);
+    color: #8ee6a8;
+}
+
+.detail-content h1 {
+    font-size: clamp(28px,4vw,40px);
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.detail-description {
+    color: #aab8ca;
+    line-height: 1.9;
+    margin-bottom: 30px;
+    white-space: pre-line;
+}
+
+.detail-info {
+    border-top: 1px solid rgba(255,255,255,.09);
+    padding: 18px 0;
+}
+
+.detail-info strong {
+    display: block;
+    color: #35d6ce;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+}
+
+.detail-info span {
+    color: #e2eaf4;
+}
+
+.detail-status {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+/* REPLIES SECTION */
+
+.replies-section {
+    margin-top: 35px;
+    padding: 35px;
+    background: rgba(15,28,48,.88);
+    border: 1px solid rgba(91,211,220,.17);
+    border-radius: 20px;
+}
+
+.replies-heading {
+    margin-bottom: 25px;
+}
+
+.replies-heading h2 {
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.replies-heading p {
+    color: #9ba9bc;
+    font-size: 14px;
+}
+
+.reply-card {
+    background: #091426;
+    border: 1px solid rgba(91,211,220,.13);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.reply-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.reply-sender {
+    color: #35d6ce;
+    font-weight: 700;
+}
+
+.reply-date {
+    color: #73869e;
+    font-size: 12px;
+}
+
+.reply-message {
+    color: #d0dae7;
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.no-replies {
+    color: #8c9db2;
+    padding: 20px;
+    text-align: center;
+    background: #091426;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.reply-form {
+    margin-top: 28px;
+    border-top: 1px solid rgba(255,255,255,.09);
+    padding-top: 25px;
+}
+
+.reply-form h3 {
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.reply-form textarea {
+    width: 100%;
+    min-height: 120px;
+    resize: vertical;
+    background: #091426;
+    border: 1px solid #263b54;
+    color: white;
+    border-radius: 10px;
+    padding: 15px;
+    outline: none;
+}
+
+.reply-form textarea:focus {
+    border-color: #35d6ce;
+}
+
+.reply-form textarea::placeholder {
+    color: #73869e;
+}
+
+.reply-submit {
+    margin-top: 15px;
+    background: #35d6ce;
+    color: #04121b;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 22px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.reply-submit:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
+.login-notice,
+.resolved-notice,
+.owner-notice {
+    margin-top: 25px;
+    padding: 15px;
+    background: #091426;
+    border-radius: 10px;
+    color: #9ba9bc;
+    font-size: 14px;
+}
+
+@media(max-width:800px) {
+    .detail-card {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-image,
+    .detail-image img {
+        min-height: 300px;
+    }
+
+    .detail-content {
+        padding: 28px;
+    }
+
+    .replies-section {
+        padding: 25px 18px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<section class="detail-page">
+    <div class="detail-container">
+
+        <a href="{% url 'item_list' %}" class="back-link">
+            ← Back to Lost & Found
+        </a>
+
+        <!-- ITEM DETAILS -->
+
+        <div class="detail-card">
+
+            <div class="detail-image">
+                {% if item.image %}
+                    <img src="{{ item.image.url }}" alt="{{ item.name }}">
+                {% else %}
+                    <span class="no-image">
+                        No photograph available
+                    </span>
+                {% endif %}
+            </div>
+
+            <div class="detail-content">
+
+                <div class="detail-badges">
+
+                    {% if item.report_type == "LOST" %}
+                        <span class="detail-badge lost">LOST ITEM</span>
+                    {% else %}
+                        <span class="detail-badge found">FOUND ITEM</span>
+                    {% endif %}
+
+                    <span class="detail-badge category">
+                        {{ item.get_category_display }}
+                    </span>
+
+                    {% if item.status == "RESOLVED" %}
+                        <span class="detail-badge resolved-status">
+                            RESOLVED
+                        </span>
+                    {% else %}
+                        <span class="detail-badge active-status">
+                            ACTIVE
+                        </span>
+                    {% endif %}
+
+                </div>
+
+                <h1>{{ item.name }}</h1>
+
+                <p class="detail-description">{{ item.description }}</p>
+
+                <div class="detail-info">
+                    <strong>Location</strong>
+                    <span>
+                        <i class="bi bi-geo-alt"></i>
+                        {{ item.location }}
+                    </span>
+                </div>
+
+                <div class="detail-info">
+                    <strong>Reported by</strong>
+                    <span>
+                        {% if item.reported_by %}
+                            {{ item.reported_by.first_name|default:item.reported_by.username }}
+                        {% else %}
+                            Former user
+                        {% endif %}
+                    </span>
+                </div>
+
+                <div class="detail-info">
+                    <strong>Report date</strong>
+                    <span>{{ item.created_at|date:"d F Y" }}</span>
+                </div>
+
+                <div class="detail-info">
+                    <strong>Current status</strong>
+                    <span class="detail-status">
+                        {{ item.get_status_display }}
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+<!-- ===================================== -->
+<!-- LOST AND FOUND MATCHING SECTION -->
+<!-- ===================================== -->
+
+{% if item_match %}
+
+    <div class="glass-card p-4 mt-4">
+
+        <h4 class="text-info mb-3">
+            <i class="bi bi-link-45deg"></i>
+            Matching Report
+        </h4>
+
+        <p>
+            {% if item_match.status == "PENDING" %}
+                A matching report has been suggested.
+                Waiting for confirmation from the Lost report owner.
+            {% else %}
+                <strong class="text-success">
+                    This match has been confirmed!
+                </strong>
+                Both reports have been resolved.
+            {% endif %}
+        </p>
+
+        <p>
+            <strong>Lost report:</strong>
+            <a href="{% url 'item_detail' item_match.lost_item.pk %}">
+                {{ item_match.lost_item.name }}
+            </a>
+        </p>
+
+        <p>
+            <strong>Found report:</strong>
+            <a href="{% url 'item_detail' item_match.found_item.pk %}">
+                {{ item_match.found_item.name }}
+            </a>
+        </p>
+
+        {% if item_match.status == "PENDING" and user.is_authenticated and item_match.lost_item.reported_by_id == user.id %}
+            <form method="POST"
+                  action="{% url 'confirm_match' item_match.pk %}">
+                {% csrf_token %}
+
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-check-circle"></i>
+                    Confirm Match & Resolve Both Reports
+                </button>
+            </form>
+        {% endif %}
+
+    </div>
+
+{% elif available_lost_items %}
+
+    <div class="glass-card p-4 mt-4">
+
+        <h4 class="text-info mb-3">
+            <i class="bi bi-link-45deg"></i>
+            Match This Found Item
+        </h4>
+
+        <p>
+            Does this Found report match an existing Lost report?
+            Select the correct report below.
+        </p>
+
+        <form method="POST"
+              action="{% url 'suggest_match' item.pk %}">
+
+            {% csrf_token %}
+
+            <label class="form-label">
+                Select matching Lost report
+            </label>
+
+            <select name="lost_item_id"
+                    class="form-select mb-3"
+                    required>
+
+                <option value="">
+                    Choose a Lost report
+                </option>
+
+                {% for lost_item in available_lost_items %}
+                    <option value="{{ lost_item.pk }}">
+                        {{ lost_item.name }} — {{ lost_item.location }}
+                    </option>
+                {% endfor %}
+
+            </select>
+
+            <button type="submit" class="btn btn-info">
+                Suggest Match
+            </button>
+
+        </form>
+
+    </div>
+
+{% endif %}
+
+        <!-- REPLIES SECTION -->
+
+        <div class="replies-section">
+
+            <div class="replies-heading">
+                <h2>
+                    <i class="bi bi-chat-dots"></i>
+                    Replies & Responses
+                </h2>
+
+                <p>
+                    Have information about this item? Respond to this report.
+                </p>
+            </div>
+
+            {% for reply in item.replies.all %}
+
+                <div class="reply-card">
+
+                    <div class="reply-header">
+
+                        <span class="reply-sender">
+                            <i class="bi bi-person-circle"></i>
+
+                            {% if reply.sender.first_name %}
+                                {{ reply.sender.first_name }}
+                            {% else %}
+                                {{ reply.sender.username }}
+                            {% endif %}
+                        </span>
+
+                        <span class="reply-date">
+                            {{ reply.created_at|date:"d M Y, h:i A" }}
+                        </span>
+
+                    </div>
+
+                    <p class="reply-message">{{ reply.message }}</p>
+
+                </div>
+
+            {% empty %}
+
+                <div class="no-replies">
+                    <i class="bi bi-chat-left-text"></i>
+                    No replies yet. Be the first to respond!
+                </div>
+
+            {% endfor %}
+
+            <!-- REPLY FORM -->
+
+            {% if item.status == "ACTIVE" %}
+
+                {% if user.is_authenticated %}
+
+                    {% if item.reported_by_id != user.id %}
+
+                        <form method="POST"
+                              action="{% url 'post_reply' item.pk %}"
+                              class="reply-form">
+
+                            {% csrf_token %}
+
+                            <h3>Write a Reply</h3>
+
+                            <textarea
+                                name="message"
+                                maxlength="1000"
+                                required
+                                placeholder="For example: I found a bag matching your description near the library..."
+                            ></textarea>
+
+                            <button type="submit" class="reply-submit">
+                                <i class="bi bi-send"></i>
+                                Submit Reply
+                            </button>
+
+                        </form>
+
+                    {% else %}
+
+                        <div class="owner-notice">
+                            <i class="bi bi-info-circle"></i>
+                            You are the owner of this report. Other students can reply here.
+                        </div>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <div class="login-notice">
+                        <i class="bi bi-lock"></i>
+                        Please <a href="{% url 'login' %}" style="color:#35d6ce;">log in</a>
+                        to reply to this report.
+                    </div>
+
+                {% endif %}
+
+            {% else %}
+
+                <div class="resolved-notice">
+                    <i class="bi bi-check-circle"></i>
+                    This report has been resolved. New replies are closed.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,682 @@
+
+/* =========================================
+   CAMPUSCONNECT - GLOBAL DESIGN SYSTEM
+   Cinematic Dark Theme
+========================================= */
+
+:root {
+    --navy: #050914;
+    --navy-light: #0c1628;
+    --navy-card: #101d32;
+
+    --teal: #35d6d0;
+    --teal-dark: #16aaa7;
+
+    --text-main: #f4f7fc;
+    --text-muted: #a1aec2;
+
+    --border-dark: rgba(255,255,255,.10);
+    --border-light: #dce4eb;
+
+    --white: #ffffff;
+
+    --shadow-dark: 0 15px 45px rgba(0,0,0,.25);
+}
+
+/* =========================================
+   GLOBAL
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-main);
+    background: var(--navy);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+img,
+video {
+    max-width: 100%;
+}
+
+::selection {
+    background: var(--teal);
+    color: #031316;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.site-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    min-height: 76px;
+
+    background: rgba(5, 9, 20, .94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    padding: 12px 0;
+
+    transition: background .3s ease, box-shadow .3s ease;
+}
+
+.brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+
+    color: #fff !important;
+
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -.6px;
+}
+
+.brand-icon {
+    width: 38px;
+    height: 38px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+
+    background: rgba(53,214,208,.12);
+    border: 1px solid rgba(53,214,208,.35);
+
+    color: var(--teal);
+    font-size: 1.15rem;
+}
+
+.brand-highlight {
+    color: var(--teal);
+}
+
+.navbar-nav {
+    gap: 8px;
+}
+
+.site-navbar .nav-link {
+    color: #b8c4d5;
+
+    font-size: .91rem;
+    font-weight: 600;
+
+    padding: 10px 15px !important;
+
+    transition: color .25s ease;
+}
+
+.site-navbar .nav-link:hover,
+.site-navbar .nav-link:focus {
+    color: var(--teal);
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-login {
+    color: #e3eaf4;
+    font-size: .91rem;
+    font-weight: 700;
+    transition: color .25s ease;
+}
+
+.nav-login:hover {
+    color: var(--teal);
+}
+
+.btn-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 11px 19px;
+
+    border: 1px solid var(--teal);
+    border-radius: 6px;
+
+    background: var(--teal);
+    color: #031316 !important;
+
+    font-weight: 800;
+    font-size: .88rem;
+
+    transition: all .3s ease;
+}
+
+.btn-brand:hover {
+    background: transparent;
+    color: var(--teal) !important;
+    transform: translateY(-2px);
+}
+
+.custom-toggler {
+    border: 1px solid rgba(255,255,255,.2) !important;
+    color: white !important;
+    padding: 7px 12px;
+    box-shadow: none !important;
+}
+
+.custom-toggler i {
+    font-size: 1.5rem;
+}
+
+.custom-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(53,214,208,.15) !important;
+}
+
+/* =========================================
+   SHARED BUTTONS
+========================================= */
+
+.btn-primary-custom,
+.btn-outline-custom {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 14px 25px;
+
+    border-radius: 6px;
+    font-weight: 700;
+
+    transition: all .3s ease;
+}
+
+.btn-primary-custom {
+    background: var(--teal);
+    color: #031316;
+    border: 1px solid var(--teal);
+}
+
+.btn-primary-custom:hover {
+    background: #75eeea;
+    color: #031316;
+    transform: translateY(-3px);
+}
+
+.btn-outline-custom {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.5);
+    color: white;
+}
+
+.btn-outline-custom:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   SHARED SECTION HELPERS
+========================================= */
+
+.section-padding {
+    padding: 90px 0;
+}
+
+.section-tag {
+    display: inline-block;
+    color: var(--teal);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.section-heading {
+    color: var(--text-main);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.section-heading span {
+    color: var(--teal);
+}
+
+.section-description {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    max-width: 550px;
+}
+
+.section-header {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   AUTHENTICATION PAGES
+========================================= */
+
+.auth-section {
+    min-height: 85vh;
+    padding: 75px 15px;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(53,214,208,.12),
+            transparent 35%
+        ),
+        #080f1d;
+
+    display: flex;
+    align-items: center;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+
+    background: #101d32;
+
+    padding: 45px;
+
+    border-radius: 15px;
+    border: 1px solid var(--border-dark);
+
+    box-shadow: var(--shadow-dark);
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.auth-icon {
+    width: 70px;
+    height: 70px;
+
+    margin: 0 auto 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 18px;
+
+    background: rgba(53,214,208,.12);
+    border: 1px solid rgba(53,214,208,.25);
+
+    color: var(--teal);
+    font-size: 2rem;
+}
+
+.auth-header h2 {
+    color: white;
+    font-weight: 800;
+    font-size: 2rem;
+    margin-bottom: 12px;
+}
+
+.auth-header p {
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+.form-group label {
+    display: block;
+    color: #e6edf7;
+    font-weight: 700;
+    font-size: .9rem;
+    margin-bottom: 8px;
+}
+
+.auth-form .form-control {
+    width: 100%;
+
+    padding: 13px 15px;
+
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 8px;
+
+    background: #091323;
+    color: white;
+
+    transition: all .25s ease;
+}
+
+.auth-form .form-control::placeholder {
+    color: #75839a;
+}
+
+.auth-form .form-control:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 4px rgba(53,214,208,.12);
+    outline: none;
+    background: #0b172a;
+    color: white;
+}
+
+.auth-form select.form-control {
+    color: white;
+}
+
+.auth-form select.form-control option {
+    background: #101d32;
+    color: white;
+}
+
+.form-help {
+    display: block;
+    margin-top: 7px;
+    color: var(--text-muted);
+    font-size: .78rem;
+    line-height: 1.6;
+}
+
+.field-error {
+    display: block;
+    color: #ff7777;
+    margin-top: 6px;
+    font-size: .82rem;
+}
+
+.auth-submit {
+    width: 100%;
+    padding: 15px;
+
+    border: 1px solid var(--teal);
+    border-radius: 8px;
+
+    background: var(--teal);
+    color: #031316;
+
+    font-weight: 800;
+    font-size: 1rem;
+
+    margin-top: 10px;
+
+    transition: all .3s ease;
+}
+
+.auth-submit:hover {
+    background: #75eeea;
+    transform: translateY(-2px);
+}
+
+.auth-submit i {
+    margin-left: 8px;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 25px;
+    color: var(--text-muted);
+    font-size: .92rem;
+}
+
+.auth-footer a {
+    color: var(--teal);
+    font-weight: 700;
+}
+
+.auth-footer a:hover {
+    color: #75eeea;
+    text-decoration: underline;
+}
+
+/* Django messages */
+
+.messages,
+.alert {
+    border-radius: 8px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.site-footer {
+    background: #030711;
+    color: #aebbd0;
+
+    padding: 65px 0 25px;
+
+    border-top: 1px solid rgba(255,255,255,.08);
+}
+
+.footer-logo {
+    margin-bottom: 20px;
+}
+
+.footer-description {
+    max-width: 390px;
+    color: #91a0b5;
+    font-size: .94rem;
+    line-height: 1.8;
+    margin-top: 12px;
+}
+
+.site-footer h6 {
+    color: white;
+    font-weight: 800;
+    font-size: .95rem;
+    margin-bottom: 20px;
+}
+
+.site-footer a:not(.navbar-brand) {
+    display: block;
+    width: fit-content;
+
+    margin-bottom: 12px;
+
+    color: #aebbd0;
+    font-size: .9rem;
+
+    transition: color .25s ease;
+}
+
+.site-footer a:not(.navbar-brand):hover {
+    color: var(--teal);
+}
+
+.footer-divider {
+    border-color: rgba(255,255,255,.15);
+    opacity: 1;
+    margin: 35px 0 22px;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.footer-bottom p {
+    color: #78879e;
+    font-size: .82rem;
+    margin: 0;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 991px) {
+    .site-navbar .navbar-collapse {
+        padding: 20px 0 12px;
+    }
+
+    .site-navbar .navbar-nav {
+        align-items: flex-start;
+        gap: 3px;
+    }
+
+    .site-navbar .nav-link {
+        padding: 10px 0 !important;
+    }
+
+    .navbar-actions {
+        margin-top: 15px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(255,255,255,.1);
+    }
+}
+
+@media (max-width: 768px) {
+    .section-padding {
+        padding: 70px 0;
+    }
+
+    .auth-section {
+        padding: 55px 15px;
+    }
+
+    .auth-card {
+        padding: 32px 24px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .brand-logo {
+        font-size: 1.15rem;
+    }
+
+    .brand-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .navbar-actions {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .auth-card {
+        padding: 27px 19px;
+    }
+
+    .auth-header h2 {
+        font-size: 1.65rem;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+/* =====================================
+   CAMPUSCONNECT CINEMATIC NAVBAR
+===================================== */
+
+.site-navbar {
+    background: rgba(5, 9, 20, 0.92) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 18px 0;
+    position: relative;
+    z-index: 1000;
+}
+
+.site-navbar .navbar-brand,
+.site-navbar .nav-link,
+.site-navbar .brand-logo {
+    color: #f4f7fc !important;
+}
+
+.site-navbar .nav-link {
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.site-navbar .nav-link:hover {
+    color: #35d6c5 !important;
+}
+
+.site-navbar .brand-highlight {
+    color: #35d6c5 !important;
+}
+
+.site-navbar .nav-login {
+    color: #f4f7fc !important;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 30px;
+    padding: 9px 20px !important;
+}
+
+.site-navbar .btn-brand {
+    background: #20c9b7 !important;
+    color: #06121d !important;
+    border-radius: 30px;
+    padding: 10px 22px !important;
+    font-weight: 700;
+}
+
+.site-navbar .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+.site-navbar .navbar-toggler-icon {
+    filter: invert(1);
+}
+

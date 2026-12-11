@@ -1,0 +1,368 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#050914">
+
+    <title>{% block title %}CampusConnect | Lost & Found{% endblock %}</title>
+
+    <meta name="description"
+          content="CampusConnect helps students report lost and found belongings and reconnect people with their items.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <!-- Global Stylesheets -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/animations.css' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+<link href="{% static 'css/auth.css' %}" rel="stylesheet">
+    <!-- Cinematic Homepage Stylesheet -->
+    {% if request.resolver_match.url_name == 'home' %}
+        <link rel="stylesheet"
+              href="{% static 'css/cinematic-home.css' %}">
+    {% endif %}
+
+    <!-- Page-specific CSS -->
+    {% block extra_css %}{% endblock %}
+<style>
+    /* CAMPUSCONNECT NAVBAR OVERRIDE */
+
+    #mainNavbar.site-navbar {
+        background: rgba(5, 9, 20, 0.94) !important;
+        background-color: rgba(5, 9, 20, 0.94) !important;
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-bottom: 1px solid rgba(255,255,255,0.09);
+        padding: 16px 0;
+        position: sticky;
+        top: 0;
+        z-index: 1050;
+    }
+
+    #mainNavbar .brand-logo,
+    #mainNavbar .navbar-brand {
+        color: #f4f7fc !important;
+        font-size: 23px;
+        font-weight: 700;
+    }
+
+    #mainNavbar .brand-icon {
+        color: #35d6c5 !important;
+    }
+
+    #mainNavbar .brand-highlight {
+        color: #35d6c5 !important;
+    }
+
+    #mainNavbar .navbar-nav .nav-link {
+        color: #dce5ef !important;
+        font-size: 15px;
+        font-weight: 500;
+        padding: 10px 13px;
+        transition: color 0.3s ease;
+    }
+
+    #mainNavbar .navbar-nav .nav-link:hover,
+    #mainNavbar .navbar-nav .nav-link:focus {
+        color: #35d6c5 !important;
+    }
+
+    #mainNavbar .nav-login {
+        color: #f4f7fc !important;
+        text-decoration: none !important;
+        font-weight: 600;
+        margin-right: 22px;
+        transition: color 0.3s ease;
+    }
+
+    #mainNavbar .nav-login:hover {
+        color: #35d6c5 !important;
+    }
+
+    #mainNavbar .btn-brand {
+        background: #35d6c5 !important;
+        color: #06121d !important;
+        border: 1px solid #35d6c5 !important;
+        border-radius: 8px;
+        padding: 11px 20px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    #mainNavbar .btn-brand:hover {
+        background: #25bbaa !important;
+        border-color: #25bbaa !important;
+    }
+
+    #mainNavbar .custom-toggler {
+        color: white !important;
+        border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    #mainNavbar .custom-toggler i {
+        color: white !important;
+        font-size: 26px;
+    }
+
+    @media (max-width: 991px) {
+        #mainNavbar .navbar-collapse {
+            background: #0b1424;
+            padding: 20px;
+            margin-top: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+        }
+
+        #mainNavbar .navbar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+    <!-- =====================================
+         NAVIGATION
+    ====================================== -->
+
+    <nav class="navbar navbar-expand-lg site-navbar" id="mainNavbar">
+
+        <div class="container">
+
+            <!-- Brand -->
+            <a class="navbar-brand brand-logo"
+               href="{% url 'home' %}">
+
+                <span class="brand-icon">
+                    <i class="bi bi-search"></i>
+                </span>
+
+                <span>
+                    Campus<span class="brand-highlight">Connect</span>
+                </span>
+
+            </a>
+
+            <!-- Mobile Toggle -->
+            <button class="navbar-toggler custom-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarContent"
+                    aria-controls="navbarContent"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+
+                <i class="bi bi-list"></i>
+
+            </button>
+
+            <!-- Navigation Links -->
+            <div class="collapse navbar-collapse" id="navbarContent">
+
+                <ul class="navbar-nav mx-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home' %}">
+                            Home
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/items/">
+                            Lost & Found
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           href="{% if request.resolver_match.url_name == 'home' %}#how-it-works{% else %}{% url 'home' %}#how-it-works{% endif %}">
+                            How It Works
+                        </a>
+                    </li>
+
+                </ul>
+
+                <!-- Account Actions -->
+               
+<!-- Account Actions -->
+<div class="navbar-actions">
+
+    {% if user.is_authenticated %}
+
+        <span class="nav-login">
+            <i class="bi bi-person-circle"></i>
+            {{ user.username }}
+        </span>
+
+        <form method="POST" action="{% url 'logout' %}" class="d-inline">
+            {% csrf_token %}
+
+            <button type="submit" class="btn btn-brand">
+                Log Out
+                <i class="bi bi-box-arrow-right"></i>
+            </button>
+
+        </form>
+
+    {% else %}
+
+        <a href="{% url 'login' %}" class="nav-login">
+            Log In
+        </a>
+
+        <a href="{% url 'register' %}" class="btn btn-brand">
+            Get Started
+            <i class="bi bi-arrow-up-right"></i>
+        </a>
+
+    {% endif %}
+
+</div>
+
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <main class="{% if request.resolver_match.url_name == 'home' %}cinematic-home-main{% endif %}">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="row gy-4">
+
+                <!-- Brand Information -->
+                <div class="col-lg-5">
+
+                    <a class="navbar-brand brand-logo footer-logo"
+                       href="{% url 'home' %}">
+
+                        <span class="brand-icon">
+                            <i class="bi bi-search"></i>
+                        </span>
+
+                        <span>
+                            Campus<span class="brand-highlight">Connect</span>
+                        </span>
+
+                    </a>
+
+                    <p class="footer-description">
+                        Making campus life easier by helping people
+                        reconnect with their lost belongings.
+                    </p>
+
+                </div>
+
+
+                <!-- Explore -->
+                <div class="col-6 col-lg-3">
+
+                    <h6>Explore</h6>
+
+                    <a href="{% url 'home' %}">Home</a>
+
+                    <a href="/items/">Lost & Found</a>
+
+                    <a href="{% url 'home' %}#how-it-works">
+                        How It Works
+                    </a>
+
+                </div>
+
+
+                <!-- Account -->
+                <div class="col-6 col-lg-4">
+
+                    <h6>Account</h6>
+
+                    <a href="/accounts/login/">Log In</a>
+
+                    <a href="/accounts/register/">Create Account</a>
+
+                    <a href="/admin/">Administration</a>
+
+                </div>
+
+            </div>
+
+
+            <hr class="footer-divider">
+
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+
+                <p>
+                    &copy; {% now "Y" %} CampusConnect.
+                    Campus Lost & Found Management System.
+                </p>
+
+                <p>
+                    Built for a better campus experience.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <!-- Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Project JavaScript -->
+    <script src="{% static 'js/main.js' %}" defer></script>
+    <script src="{% static 'js/animations.js' %}" defer></script>
+
+    <!-- Page-specific JavaScript -->
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,174 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Report an Item | CampusConnect{% endblock %}
+
+{% block extra_css %}
+<style>
+.report-page {
+    min-height: 85vh;
+    padding: 65px 20px 90px;
+    background: #050914;
+    color: #f4f7fc;
+}
+
+.report-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.report-heading {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.report-heading span {
+    color: #35d6ce;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.report-heading h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 700;
+    margin: 15px 0;
+}
+
+.report-heading p {
+    color: #9ba9bc;
+}
+
+.report-card {
+    background: rgba(15, 28, 48, .88);
+    border: 1px solid rgba(91, 211, 220, .18);
+    border-radius: 20px;
+    padding: 38px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.25);
+}
+
+.report-card label {
+    display: block;
+    margin-bottom: 9px;
+    color: #dce8f5;
+    font-weight: 600;
+}
+
+.report-card .form-control,
+.report-card .form-select {
+    background: #091426;
+    border: 1px solid #263b54;
+    color: #fff;
+    border-radius: 10px;
+    padding: 13px 15px;
+    margin-bottom: 23px;
+}
+
+.report-card .form-control:focus,
+.report-card .form-select:focus {
+    border-color: #35d6ce;
+    box-shadow: 0 0 0 3px rgba(53,214,206,.12);
+}
+
+.report-card .form-select option {
+    background: #091426;
+}
+
+.report-card textarea {
+    min-height: 130px;
+}
+
+.report-card input[type="file"] {
+    padding: 10px;
+}
+
+.report-card .helptext {
+    color: #9ba9bc;
+}
+
+.report-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(120deg,#20c9c3,#38e0d4);
+    color: #04121b;
+    font-weight: 700;
+    font-size: 16px;
+    transition: .3s;
+}
+
+.report-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(32,201,195,.2);
+}
+
+.field-errors {
+    color: #ff8d9b;
+    font-size: 13px;
+    margin-top: -17px;
+    margin-bottom: 17px;
+}
+
+@media(max-width:600px) {
+    .report-card {
+        padding: 23px 18px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<section class="report-page">
+    <div class="report-container">
+
+        <div class="report-heading">
+            <span>CampusConnect / Lost & Found</span>
+            <h1>Report an Item</h1>
+            <p>Help reunite lost belongings with their owners.</p>
+        </div>
+
+        <div class="report-card">
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                {% for field in form %}
+                    <div>
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.help_text %}
+                            <small>{{ field.help_text }}</small>
+                        {% endif %}
+
+                        {% if field.errors %}
+                            <div class="field-errors">
+                                {{ field.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+
+                {% if form.non_field_errors %}
+                    <div class="field-errors">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <button type="submit" class="report-btn">
+                    Submit Item Report →
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

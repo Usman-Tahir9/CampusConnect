@@ -1,0 +1,47 @@
+
+/* TABLET AND MOBILE RESPONSIVENESS */
+
+@media (max-width: 991px) {
+
+    .navbar-collapse {
+        padding: 20px 0 10px;
+    }
+
+    .navbar-nav {
+        gap: 5px;
+    }
+
+    .navbar-actions {
+        margin-top: 15px;
+        flex-wrap: wrap;
+    }
+
+    .section-padding {
+        padding: 70px 0;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .brand-logo {
+        font-size: 18px;
+    }
+
+    .section-padding {
+        padding: 55px 0;
+    }
+
+    .section-heading {
+        margin-bottom: 30px;
+    }
+
+    .feature-card {
+        padding: 23px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+
+}
